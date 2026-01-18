@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StableGenss Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+    emailjs.init("nLT5301vzAufhJ4ES"); 
+})();
+</script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at top, #220000, #000);
+    color: white;
+}
+header {
+    text-align: center;
+    padding: 35px 20px;
+}
+header h1 {
+    font-size: 40px;
+    color: red;
+    text-shadow: 0 0 20px red;
+}
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+.tab {
+    padding: 12px 30px;
+    border-radius: 40px;
+    cursor: pointer;
+    background: #0f0f0f;
+    border: 1px solid red;
+}
+.tab.active {
+    background: red;
+    color: black;
+    font-weight: bold;
+}
+.page {
+    display: none;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+.page.active { display: block; }
+.shop {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+.card {
+    background: #0b0b0b;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255,0,0,0.3);
+}
+.card h3 { color: red; }
+.price { font-size: 22px; color: #ff5555; }
+.buy {
+    margin-top: 10px;
+    padding: 10px 30px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: red;
+    color: black;
+    font-weight: bold;
+}
+.form-box {
+    max-width: 520px;
+    margin: auto;
+    background: #0b0b0b;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 0 35px red;
+}
+.form-box input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: black;
+    border: 1px solid red;
+    color: white;
+    border-radius: 12px;
+}
+.paypal {
+    display: block;
+    margin-top: 25px;
+    padding: 14px;
+    border-radius: 30px;
+    background: #ffc439;
+    color: black;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+}
+footer {
+    text-align: center;
+    padding: 25px;
+    opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>StableGenss</h1>
+    <p><b>IP:</b> stableGenss.minehut.gg</p>
+    <p>Java & Bedrock Supported</p>
+</header>
+
+<div class="tabs">
+    <div class="tab active" onclick="openPage('store')">Purchase</div>
+    <div class="tab" onclick="openPage('about')">About Me</div>
+    <div class="tab" onclick="openPage('info')">Server Info</div>
+</div>
+
+<!-- STORE -->
+<div id="store" class="page active">
+    <div class="shop">
+        <div class="card"><h3>VIP</h3><div class="price">$1.99</div><button class="buy" onclick="buyRank('VIP')">Buy</button></div>
+        <div class="card"><h3>VIP+</h3><div class="price">$2.99</div><button class="buy" onclick="buyRank('VIP+')">Buy</button></div>
+        <div class="card"><h3>MVP</h3><div class="price">$4.99</div><button class="buy" onclick="buyRank('MVP')">Buy</button></div>
+        <div class="card"><h3>MVP+</h3><div class="price">$6.99</div><button class="buy" onclick="buyRank('MVP+')">Buy</button></div>
+        <div class="card"><h3>Champion</h3><div class="price">$8.99</div><button class="buy" onclick="buyRank('Champion')">Buy</button></div>
+        <div class="card"><h3>Legend</h3><div class="price">$11.99</div><button class="buy" onclick="buyRank('Legend')">Buy</button></div>
+        <div class="card"><h3>Immortal</h3><div class="price">$10.99</div><button class="buy" onclick="buyRank('Immortal')">Buy</button></div>
+    </div>
+</div>
+
+<!-- PURCHASE -->
+<div id="purchase" class="page">
+    <div class="form-box">
+        <h2 style="color:red;text-align:center;">Complete Purchase</h2>
+        <input type="text" id="mc_username" placeholder="Minecraft Username" required>
+        <input type="email" id="buyer_email" placeholder="Email Address" required>
+        <input type="text" id="rank" readonly>
+
+        <a class="paypal" href="https://www.paypal.me/thorjacobs6969"
+           target="_blank"
+           onclick="sendEmail()">
+            Pay with PayPal
+        </a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+    <h2 style="color:red;">About Me</h2>
+    <p>
+        I am the owner and developer of StableGenss. The server is built to
+        provide a fair, fun, and affordable gens experience for both Java
+        and Bedrock players.
+    </p>
+    <p>
+        All purchases directly support hosting, development, and updates.
+    </p>
+</div>
+
+<!-- INFO -->
+<div id="info" class="page">
+    <h2 style="color:red;">Server Info</h2>
+    <p><b>IP:</b> stableGenss.minehut.gg</p>
+    <p><b>Platforms:</b> Java & Bedrock</p>
+    <p><b>Gamemode:</b> Gens</p>
+</div>
+
+<footer>
+    © 2026 StableGenss • Not affiliated with Mojang or Microsoft
+</footer>
+
+<script>
+function openPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+}
+
+function buyRank(rank) {
+    document.getElementById('rank').value = rank;
+    openPage('purchase');
+}
+
+function sendEmail() {
+    emailjs.send("service_n9hvdcu", "YOUR_TEMPLATE_ID", {
+        mc_username: document.getElementById("mc_username").value,
+        buyer_email: document.getElementById("buyer_email").value,
+        rank: document.getElementById("rank").value,
+        server: "stableGenss.minehut.gg"
+    });
+}
+</script>
+
+</body>
+</html>
